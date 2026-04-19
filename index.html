@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PassportCard Travel — Insurance that travels with you</title>
+  <meta name="description" content="Comprehensive travel insurance for trips worldwide. Medical, trip cancellation, baggage, and 24/7 assistance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0c1222;
+      --ink-soft: #3d4a63;
+      --mist: #f4f6fb;
+      --cloud: #e8ecf4;
+      --white: #ffffff;
+      --sea: #0d6b7a;
+      --sea-deep: #084a55;
+      --coral: #e85d4c;
+      --coral-soft: #fff0ee;
+      --gold: #c9a227;
+      --radius: 14px;
+      --radius-lg: 22px;
+      --shadow: 0 18px 50px rgba(12, 18, 34, 0.12);
+      --shadow-sm: 0 8px 24px rgba(12, 18, 34, 0.08);
+      --max: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      background: var(--mist);
+    }
+
+    h1, h2, h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    a { color: var(--sea); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+
+    /* Top bar */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(244, 246, 251, 0.85);
+      border-bottom: 1px solid rgba(12, 18, 34, 0.06);
+    }
+    .top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand svg { flex-shrink: 0; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.95rem;
+    }
+    .nav a { color: var(--ink-soft); font-weight: 500; }
+    .nav a:hover { color: var(--sea); text-decoration: none; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--sea);
+      outline-offset: 3px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--coral) 0%, #d64538 100%);
+      color: var(--white);
+      box-shadow: 0 10px 28px rgba(232, 93, 76, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 36px rgba(232, 93, 76, 0.42); }
+    .btn-ghost {
+      background: var(--white);
+      color: var(--sea-deep);
+      border: 1px solid var(--cloud);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-ghost:hover { transform: translateY(-1px); border-color: #d5dbe8; }
+
+    @media (max-width: 720px) {
+      .nav { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 72px 0 88px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -40% -20% auto -20%;
+      height: 85%;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(13, 107, 122, 0.14), transparent 55%),
+        radial-gradient(ellipse 50% 40% at 85% 20%, rgba(232, 93, 76, 0.08), transparent 50%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--sea);
+      margin-bottom: 16px;
+    }
+    .eyebrow span {
+      width: 28px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--coral), var(--gold));
+      border-radius: 2px;
+    }
+    .hero h1 {
+      font-size: clamp(2.25rem, 4.5vw, 3.35rem);
+      margin: 0 0 18px;
+      max-width: 16ch;
+    }
+    .hero-lead {
+      font-size: 1.12rem;
+      max-width: 42ch;
+      margin: 0 0 28px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px 28px;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    .trust-row strong { color: var(--ink); }
+    .stars { color: var(--gold); letter-spacing: 2px; font-size: 1rem; }
+
+    .hero-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      position: relative;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(13, 107, 122, 0.35), rgba(232, 93, 76, 0.2));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .hero-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-family: "Source Sans 3", sans-serif;
+      font-weight: 700;
+    }
+    .hero-card p.sub { margin: 0 0 20px; font-size: 0.92rem; color: var(--ink-soft); }
+    .quote-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    label { display: block; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin-bottom: 6px; }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--cloud);
+      font: inherit;
+      background: var(--mist);
+      color: var(--ink);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--sea);
+      box-shadow: 0 0 0 3px rgba(13, 107, 122, 0.15);
+    }
+    .price-tag {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, var(--sea-deep), var(--sea));
+      color: var(--white);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+    }
+    .price-tag .from { font-size: 0.85rem; opacity: 0.9; }
+    .price-tag .amt { font-family: "Fraunces", serif; font-size: 2rem; font-weight: 700; }
+    .fine { font-size: 0.8rem; color: var(--ink-soft); margin: 0; line-height: 1.45; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    section.alt { background: var(--white); }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+    .section-head h2 { font-size: clamp(1.75rem, 3vw, 2.35rem); margin: 0 0 12px; }
+    .section-head p { margin: 0; font-size: 1.05rem; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    @media (max-width: 900px) { .features { grid-template-columns: 1fr; } }
+    @media (min-width: 901px) and (max-width: 1100px) { .features { grid-template-columns: repeat(2, 1fr); } }
+
+    .feature {
+      background: var(--mist);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      border: 1px solid rgba(12, 18, 34, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .feature:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      background: linear-gradient(145deg, #fff, var(--cloud));
+      color: var(--sea);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+    .feature h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .feature p { margin: 0; font-size: 0.98rem; }
+
+    /* Coverage */
+    .coverage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    @media (max-width: 800px) { .coverage { grid-template-columns: 1fr; } }
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .list li {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--cloud);
+      font-size: 1rem;
+    }
+    .list li:last-child { border-bottom: none; }
+    .check {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--coral-soft);
+      color: var(--coral);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+    .panel {
+      background: linear-gradient(160deg, var(--sea) 0%, #0a5560 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .panel h3 { color: var(--white); margin: 0 0 10px; font-size: 1.35rem; }
+    .panel p { margin: 0 0 20px; opacity: 0.92; font-size: 0.98rem; }
+    .panel .btn-primary { width: 100%; box-shadow: none; }
+    .panel .btn-primary:hover { filter: brightness(1.06); }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      counter-reset: step;
+    }
+    @media (max-width: 800px) { .steps { grid-template-columns: 1fr; } }
+    .step {
+      position: relative;
+      padding: 24px 24px 24px 28px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--cloud);
+      box-shadow: var(--shadow-sm);
+    }
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      top: 20px;
+      right: 22px;
+      font-family: "Fraunces", serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(13, 107, 122, 0.12);
+      line-height: 1;
+    }
+    .step h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .step p { margin: 0; font-size: 0.95rem; }
+
+    /* CTA band */
+    .cta-band {
+      margin: 0 0 72px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(120deg, rgba(255,255,255,0.12), transparent),
+        linear-gradient(135deg, var(--ink) 0%, #1a2744 100%);
+      color: var(--white);
+      padding: 48px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .cta-band h2 { color: var(--white); margin: 0 0 12px; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+    .cta-band p { margin: 0 0 24px; opacity: 0.88; max-width: 520px; margin-inline: auto; }
+    .cta-band .btn-primary { background: var(--coral); }
+
+    /* Footer */
+    footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--cloud);
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 800px) {
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .foot-grid { grid-template-columns: 1fr; }
+    }
+    footer h4 {
+      font-family: "Source Sans 3", sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer li { margin-bottom: 8px; }
+    footer a { color: var(--ink-soft); }
+    .legal { padding-top: 24px; border-top: 1px solid var(--cloud); font-size: 0.82rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="url(#g)"/>
+          <path d="M9 14h14v2H9v-2zm0 4h10v2H9v-2z" fill="white" opacity=".9"/>
+          <path d="M22 10l-6 6-3-3-5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="g" x1="6" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0d6b7a"/>
+              <stop offset="1" stop-color="#084a55"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        PassportCard Travel
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#coverage">Coverage</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary" href="#quote">Get a quote</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="quote">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span> Travel with confidence</p>
+          <h1>Insurance designed for the way you move.</h1>
+          <p class="hero-lead">
+            From emergency medical care to cancelled flights and lost bags, we help you recover quickly—
+            with clear coverage, fair pricing, and real humans on the line when it matters.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#quote-card">See your price</a>
+            <a class="btn btn-ghost" href="#coverage">Explore coverage</a>
+          </div>
+          <div class="trust-row">
+            <div><span class="stars" aria-label="4.8 out of 5">★★★★★</span> <strong>4.8</strong> from travelers</div>
+            <div><strong>24/7</strong> emergency assistance</div>
+            <div><strong>Claims</strong> in plain language</div>
+          </div>
+        </div>
+
+        <div class="hero-card" id="quote-card" aria-labelledby="quote-title">
+          <h3 id="quote-title">Quick estimate</h3>
+          <p class="sub">Adjust details to preview a sample weekly rate.</p>
+          <form id="estimate-form" onsubmit="return false;">
+            <div class="quote-grid">
+              <div>
+                <label for="dest">Destination region</label>
+                <select id="dest" name="dest">
+                  <option value="1">Europe</option>
+                  <option value="1.15">Asia–Pacific</option>
+                  <option value="1.25">Americas</option>
+                  <option value="1.35">Worldwide</option>
+                </select>
+              </div>
+              <div>
+                <label for="trip">Trip length (days)</label>
+                <input id="trip" name="trip" type="number" min="1" max="365" value="10">
+              </div>
+              <div>
+                <label for="travelers">Travelers</label>
+                <input id="travelers" name="travelers" type="number" min="1" max="12" value="2">
+              </div>
+              <div>
+                <label for="age">Oldest traveler (age)</label>
+                <input id="age" name="age" type="number" min="1" max="99" value="34">
+              </div>
+            </div>
+            <div class="price-tag">
+              <span class="from">Estimated from</span>
+              <span class="amt" id="price-out">$42<span style="font-size:1rem;font-weight:600;opacity:.9">/wk</span></span>
+            </div>
+            <button type="button" class="btn btn-primary" style="width:100%;margin-bottom:12px">Continue to full quote</button>
+            <p class="fine">Sample calculation for illustration only. Final price depends on residency, health disclosures, and policy options.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Built for real trips—not fine-print surprises.</h2>
+          <p>Transparent benefits, fast answers, and support that meets you where you are: airport, hotel, or hospital.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V7l8-4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Emergency medical</h3>
+            <p>Hospital stays, urgent care, and evacuation when medically necessary—coordinated by our assistance team.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 10h16v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8z" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 118 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Trip protection</h3>
+            <p>Coverage for cancellations, interruptions, and delays—so one storm doesn’t undo your whole itinerary.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 8h12v12a2 2 0 01-2 2H8a2 2 0 01-2-2V8z" stroke="currentColor" stroke-width="2"/><path d="M9 8V6a3 3 0 016 0v2" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h3>Bags &amp; gear</h3>
+            <p>Reimbursement for lost, stolen, or delayed baggage—plus sensible limits for laptops and cameras.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="coverage">
+      <div class="wrap coverage">
+        <div>
+          <div class="section-head" style="text-align:left;margin:0 0 28px;max-width:none">
+            <h2>What’s typically included</h2>
+            <p style="max-width:48ch">Every journey is different. These are common building blocks—combine them to match your trip.</p>
+          </div>
+          <ul class="list">
+            <li><span class="check">✓</span><span><strong>Emergency medical expenses</strong> — treatment abroad and follow-up coordination</span></li>
+            <li><span class="check">✓</span><span><strong>Emergency dental</strong> — relief for sudden pain or injury</span></li>
+            <li><span class="check">✓</span><span><strong>Trip cancellation &amp; interruption</strong> — covered reasons per policy</span></li>
+            <li><span class="check">✓</span><span><strong>Travel delay</strong> — meals and lodging when you’re stuck</span></li>
+            <li><span class="check">✓</span><span><strong>Baggage delay</strong> — essentials while bags catch up</span></li>
+            <li><span class="check">✓</span><span><strong>24/7 assistance</strong> — multilingual help and referrals</span></li>
+          </ul>
+        </div>
+        <aside class="panel" aria-labelledby="panel-title">
+          <h3 id="panel-title">Going farther? Add options.</h3>
+          <p>Rental car coverage, adventure sports, cruise-specific benefits, and higher medical limits—pick what fits, skip what doesn’t.</p>
+          <button type="button" class="btn btn-primary">Customize my plan</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="alt" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>Three simple steps from “thinking about it” to “covered before takeoff.”</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <h3>Tell us your trip</h3>
+            <p>Dates, destinations, and who’s traveling. Takes about two minutes.</p>
+          </div>
+          <div class="step">
+            <h3>Choose your coverage</h3>
+            <p>See a clear breakdown of benefits and limits—no jargon wall.</p>
+          </div>
+          <div class="step">
+            <h3>Travel with backup</h3>
+            <p>Save your policy and emergency number offline. We’re here if plans change.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="cta-band" aria-labelledby="cta-title">
+        <h2 id="cta-title">Ready when you are.</h2>
+        <p>Lock in protection before your next booking window closes—especially for peak season and long-haul routes.</p>
+        <a class="btn btn-primary" href="#quote-card">Start your quote</a>
+      </section>
+    </div>
+
+    <section id="faq" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Questions travelers ask</h2>
+          <p>Short answers—your policy documents remain the source of truth.</p>
+        </div>
+        <div class="features" style="grid-template-columns:repeat(2,1fr)">
+          <article class="feature" style="background:var(--white)">
+            <h3>Is COVID-19 covered?</h3>
+            <p>Many plans include medical treatment if you contract COVID while traveling. Cancellation due to border closures varies—check your specific terms.</p>
+          </article>
+          <article class="feature" style="background:var(--white)">
+            <h3>When should I buy?</h3>
+            <p>For cancellation benefits, purchasing soon after your first trip deposit often maximizes eligible reasons—timing rules apply.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div>
+        <div class="brand" style="margin-bottom:10px">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#0d6b7a"/>
+            <path d="M9 14h14v2H9v-2zm0 4h10v2H9v-2z" fill="white" opacity=".9"/>
+          </svg>
+          PassportCard Travel
+        </div>
+        <p style="margin:0;max-width:36ch">Travel insurance for people who read the map—and still leave room for spontaneity.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#coverage">Coverage</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#quote">Get a quote</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help center</a></li>
+          <li><a href="#">File a claim</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Licenses</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap legal">
+      PassportCard Travel is a demonstration landing page. Sample pricing is illustrative and not an offer of insurance. Real products require underwriting approval, vary by jurisdiction, and are subject to policy terms, conditions, exclusions, and limitations.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var base = 28;
+      var dest = document.getElementById('dest');
+      var trip = document.getElementById('trip');
+      var travelers = document.getElementById('travelers');
+      var age = document.getElementById('age');
+      var out = document.getElementById('price-out');
+
+      function clamp(n, min, max) {
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function fmt(n) {
+        return Math.round(n);
+      }
+
+      function update() {
+        var d = parseFloat(dest.value) || 1;
+        var t = clamp(parseInt(trip.value, 10) || 1, 1, 365);
+        var tr = clamp(parseInt(travelers.value, 10) || 1, 1, 12);
+        var a = clamp(parseInt(age.value, 10) || 30, 1, 99);
+        var ageFactor = 1 + Math.max(0, a - 30) * 0.012;
+        var weekly = base * d * (1 + (t - 7) * 0.03) * tr * ageFactor;
+        weekly = Math.max(18, weekly);
+        out.innerHTML = '$' + fmt(weekly) + '<span style="font-size:1rem;font-weight:600;opacity:.9">/wk</span>';
+      }
+
+      ['change', 'input'].forEach(function (ev) {
+        dest.addEventListener(ev, update);
+        trip.addEventListener(ev, update);
+        travelers.addEventListener(ev, update);
+        age.addEventListener(ev, update);
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>
